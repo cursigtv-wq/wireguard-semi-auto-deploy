@@ -2,7 +2,7 @@
 
 一个简单易用的 WireGuard 半自动部署脚本，帮助 Linux 用户快速搭建属于自己的 WireGuard 加密隧道。
 
-📖 项目介绍
+## 📖 项目介绍
 
 本项目通过半自动化脚本，简化 WireGuard 的安装与配置过程。
 
@@ -23,7 +23,7 @@
 
 
 
-点击上方视频缩略图即可观看完整 YouTube 教程。
+# 点击上方视频缩略图即可观看完整 YouTube 教程。
 
 YouTube：
 https://youtu.be/4yIENfXi7s8
