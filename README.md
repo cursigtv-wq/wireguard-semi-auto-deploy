@@ -1,4 +1,4 @@
-WireGuard Semi-Auto Deploy
+#WireGuard Semi-Auto Deploy
 
 一个简单易用的 WireGuard 半自动部署脚本，帮助 Linux 用户快速搭建属于自己的 WireGuard 加密隧道。
 
