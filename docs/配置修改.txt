@@ -1,0 +1,108 @@
+server_private.key     → 服务器私钥
+client_public.key      → 客户端公钥
+
+cat server_private.key client_public.key      //查看key值
+ip a  //查看网卡
+
+服务器配置文件--------------------------vim /etc/wireguard/wg0.conf
+[Interface]
+
+Address = 10.0.0.1/24
+MTU = 1420
+ListenPort = 51820
+
+# 服务器私钥 server_private.key
+PrivateKey = 8KbEcKgiWmwUVAK6ZRK2BO91D7DOZDvgRm7GO77/fUk=
+
+# 开启转发
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT
+PostUp = iptables -A FORWARD -o wg0 -j ACCEPT
+
+
+# 开启NAT，将WireGuard流量从公网网卡转发出去
+# 注意：eth0 修改为 VPS 公网出口网卡名称
+PostUp = iptables -t nat -A POSTROUTING -o enp1s0 -j MASQUERADE
+
+
+# 关闭转发规则
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT
+PostDown = iptables -D FORWARD -o wg0 -j ACCEPT
+
+
+# 删除NAT规则
+# 注意：eth0 修改为 VPS 公网出口网卡名称
+PostDown = iptables -t nat -D POSTROUTING -o enp1s0 -j MASQUERADE
+
+[Peer]
+
+# 客户端公钥 client_public.key
+PublicKey = frPRWbueLV8WAEO1UXi0zEGx0PlfqWjjByEECjIU9Sg=
+
+AllowedIPs = 10.0.0.2/32
+
+
+客户端文件----------------------------------fred001.conf
+
+client_private.key     → 客户端私钥
+server_public.key      → 服务器公钥
+
+cat client_private.key server_public.key
+
+---------------------------------客户端配置文件
+[Interface]
+
+# 客户端私钥   client_private.key
+PrivateKey = MNm+k4Gt3jptoAkYNVMXuXXmKRSb36KUM/TPeAaP1l0=
+
+Address = 10.0.0.2/24
+
+DNS = 1.1.1.1
+
+MTU = 1420
+
+
+
+[Peer]
+
+# 服务器公钥   server_public.key
+PublicKey = 1HppDUrB8DponDPzoFsfpDm3FQTBnD88zL+SZ329M0Y=
+
+# vps服务器ip地址
+Endpoint = 137.220.36.75:51820
+
+AllowedIPs = 0.0.0.0/0
+
+PersistentKeepalive = 25
+
+
+
+----------------------<>
+1. 开放 WireGuard 端口
+ufw allow 51820/udp
+
+
+
+2. 重启 WireGuard
+systemctl restart wg-quick@wg0
+
+
+3. 检查 WireGuard
+wg show
+
+4. 设置开机启动
+systemctl enable wg-quick@wg0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
