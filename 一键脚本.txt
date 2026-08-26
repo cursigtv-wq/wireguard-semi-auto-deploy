@@ -1,0 +1,21 @@
+https://github.com/angristan/wireguard-install?utm_source=chatgpt.com
+
+1  GitHub 官方仓库下载
+curl -O https://raw.githubusercontent.com/angristan/wireguard-install/master/wireguard-install.sh
+
+2   然后赋予执行权限：
+chmod +x wireguard-install.sh
+
+3   运行：
+
+./wireguard-install.sh
+
+
+4  VPS 上再次运行：
+./wireguard-install.sh
+
+1) Add a new user
+2) List all users
+3) Revoke existing user
+4) Uninstall WireGuard
+5) Exit
