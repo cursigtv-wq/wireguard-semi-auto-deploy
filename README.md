@@ -23,7 +23,7 @@
 
 
 
-# 点击上方视频缩略图即可观看完整 YouTube 教程。
+# 点击下方视频连接即可观看完整 YouTube 教程。
 
 ## YouTube：
 # https://youtu.be/4yIENfXi7s8
