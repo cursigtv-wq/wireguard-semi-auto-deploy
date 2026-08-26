@@ -25,14 +25,14 @@
 
 # 点击上方视频缩略图即可观看完整 YouTube 教程。
 
-YouTube：
-https://youtu.be/4yIENfXi7s8
+## YouTube：
+# https://youtu.be/4yIENfXi7s8
 
 本期视频从购买 VPS 开始，实际演示 WireGuard 的部署过程，包括一键脚本安装、软件仓库安装以及手动配置，并测试不同搭建方式的稳定性和速度表现。
 
 同时也会揭秘为什么把它称为 “One Day VPN”。
 
-🧰 脚本功能
+## 🧰 脚本功能
 
 本项目脚本主要用于简化 WireGuard 的部署过程。
 
@@ -40,7 +40,7 @@ https://youtu.be/4yIENfXi7s8
 
 对于刚接触 Linux、VPS 和 WireGuard 的用户，可以通过脚本快速体验 WireGuard 的基本部署流程。
 
-📺 视频内容
+## 📺 视频内容
 
 本期视频主要内容：
 
@@ -50,13 +50,13 @@ https://youtu.be/4yIENfXi7s8
 05:20 安装一键脚本
 17:58 软件仓库安装
 26:49 总结
-🌐 WireGuard 官网
+## 🌐 WireGuard 官网
 
 WireGuard Official Website
 
 WireGuard 是一个现代化、快速且安全的 VPN 隧道协议。
 
-⚠️ 注意事项
+## ⚠️ 注意事项
 
 本项目主要用于 学习、测试和网络技术研究。
 
@@ -64,7 +64,7 @@ WireGuard 是一个现代化、快速且安全的 VPN 隧道协议。
 
 不同 VPS 服务商、Linux 发行版以及网络环境可能存在差异，实际使用时可能需要根据具体环境修改配置。
 
-💬 欢迎交流
+## 💬 欢迎交流
 
 大家觉得 WireGuard 这种自建 VPN 方式怎么样？
 
