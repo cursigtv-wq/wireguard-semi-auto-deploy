@@ -72,7 +72,7 @@ MTU = 1420
 PublicKey = 服务器公钥server_public.key
 
 # vps服务器ip地址
-Endpoint = 137.220.36.75:51820
+Endpoint = IP:51820
 
 AllowedIPs = 0.0.0.0/0
 
