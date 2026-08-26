@@ -2,9 +2,12 @@ server_private.key     → 服务器私钥
 client_public.key      → 客户端公钥
 
 cat server_private.key client_public.key      //查看key值
-ip a  //查看网卡
+
+查看 VPS 公网网卡
+ip a  
 
 服务器配置文件--------------------------vim /etc/wireguard/wg0.conf
+
 [Interface]
 
 Address = 10.0.0.1/24
@@ -12,7 +15,7 @@ MTU = 1420
 ListenPort = 51820
 
 # 服务器私钥 server_private.key
-PrivateKey = 8KbEcKgiWmwUVAK6ZRK2BO91D7DOZDvgRm7GO77/fUk=
+PrivateKey = 服务器私钥 server_private.key
 
 # 开启转发
 PostUp = iptables -A FORWARD -i wg0 -j ACCEPT
@@ -36,7 +39,7 @@ PostDown = iptables -t nat -D POSTROUTING -o enp1s0 -j MASQUERADE
 [Peer]
 
 # 客户端公钥 client_public.key
-PublicKey = frPRWbueLV8WAEO1UXi0zEGx0PlfqWjjByEECjIU9Sg=
+PublicKey = 客户端公钥 client_public.key
 
 AllowedIPs = 10.0.0.2/32
 
@@ -49,10 +52,11 @@ server_public.key      → 服务器公钥
 cat client_private.key server_public.key
 
 ---------------------------------客户端配置文件
+
 [Interface]
 
 # 客户端私钥   client_private.key
-PrivateKey = MNm+k4Gt3jptoAkYNVMXuXXmKRSb36KUM/TPeAaP1l0=
+PrivateKey = 客户端私钥client_private.key
 
 Address = 10.0.0.2/24
 
@@ -65,7 +69,7 @@ MTU = 1420
 [Peer]
 
 # 服务器公钥   server_public.key
-PublicKey = 1HppDUrB8DponDPzoFsfpDm3FQTBnD88zL+SZ329M0Y=
+PublicKey = 服务器公钥server_public.key
 
 # vps服务器ip地址
 Endpoint = 137.220.36.75:51820
